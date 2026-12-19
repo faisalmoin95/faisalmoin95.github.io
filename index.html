@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <script data-goatcounter="https://faisalmoin95.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta charset="utf-8">
@@ -15,14 +15,20 @@
   :root{--ink:#14213d;--muted:#5b6476;--line:#e6e2d9;--bg:#f6f3ed;--card:#fff;--accent:#c8862a}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;justify-content:center;padding:0 0 40px}
+  html[lang="ar"] body{font-family:-apple-system,BlinkMacSystemFont,"Geeza Pro","SF Arabic","Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif}
   main{width:100%;max-width:440px}
-  .hero{background:linear-gradient(160deg,#14213d 0%,#24365f 60%,#c8862a 160%);height:150px;border-radius:0 0 28px 28px}
+  .hero{background:linear-gradient(160deg,#14213d 0%,#24365f 60%,#c8862a 160%);height:150px;border-radius:0 0 28px 28px;position:relative}
+  .lang{position:absolute;top:14px;inset-inline-end:16px;display:flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px;z-index:2}
+  .lang button{border:0;background:transparent;color:#fff;font:inherit;font-size:.82rem;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:#fff;color:var(--ink)}
   .card{background:var(--card);margin:-80px 18px 0;border-radius:22px;padding:84px 24px 26px;position:relative;box-shadow:0 10px 30px rgba(20,33,61,.10);text-align:center}
   .avatar{width:128px;height:128px;border-radius:50%;object-fit:cover;border:5px solid #fff;position:absolute;top:-64px;left:50%;transform:translateX(-50%);box-shadow:0 6px 18px rgba(20,33,61,.18);background:#ddd}
-  h1{font-size:1.45rem;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+  h1{font-size:1.45rem;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+  html[lang="ar"] h1{letter-spacing:0}
   .role{margin-top:6px;color:var(--accent);font-weight:600;font-size:.98rem}
   .loc{margin-top:4px;color:var(--muted);font-size:.88rem}
   .bio{margin-top:18px;font-size:.96rem;line-height:1.6;color:#2c3550}
+  html[lang="ar"] .bio{line-height:1.85}
   .save{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;width:100%;padding:15px;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:1rem}
   .save:active{transform:scale(.98)}
   .list{margin:16px 18px 0;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(20,33,61,.06);overflow:hidden}
@@ -31,45 +37,93 @@
   .ic{width:42px;height:42px;border-radius:12px;background:#f1ece2;display:grid;place-items:center;flex:none}
   .ic svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  html[lang="ar"] .lbl{text-transform:none;letter-spacing:0;font-size:.8rem}
   .val{font-size:1rem;font-weight:500;margin-top:2px;word-break:break-all}
-  .chev{margin-left:auto;color:#b9b3a6;font-size:1.3rem}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+  html[lang="ar"] .row > span:nth-child(2){text-align:right}
+  .chev{margin-inline-start:auto;color:#b9b3a6;font-size:1.3rem}
+  html[lang="ar"] .chev{transform:scaleX(-1)}
   footer{text-align:center;color:#9a958a;font-size:.78rem;margin-top:22px}
 </style>
 </head>
 <body>
 <main>
-  <div class="hero"></div>
+  <div class="hero">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
+    </div>
+  </div>
   <section class="card">
-    <img class="avatar" src="photo.jpg" alt="Mohammed Faisal Main Bhuyan">
-    <h1>Mohammed Faisal Main Bhuyan</h1>
-    <div class="role">Senior Accountant &amp; HR</div>
-    <div class="loc">Riyadh, Saudi Arabia</div>
-    <p class="bio">I bridge accounting and HR, from full-cycle accounting and WPS payroll to ZATCA compliance and ERP rollouts. Riyadh-raised, 6+ years in practice, zero penalties.</p>
+    <img class="avatar" src="photo.jpg" alt="Mohammed Faisal Main Bhuyan" data-i18n-alt="name">
+    <h1 data-i18n="name">Mohammed Faisal Main Bhuyan</h1>
+    <div class="role" data-i18n="role">Senior Accountant &amp; HR</div>
+    <div class="loc" data-i18n="loc">Riyadh, Saudi Arabia</div>
+    <p class="bio" data-i18n="bio">I bridge accounting and HR, from full-cycle accounting and WPS payroll to ZATCA compliance and ERP rollouts. Riyadh-raised, 6+ years in practice, zero penalties.</p>
     <a class="save" href="faisal.vcf" download="Mohammed Faisal Main Bhuyan.vcf">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
-      Save to Contacts
+      <span data-i18n="save">Save to Contacts</span>
     </a>
   </section>
 
   <nav class="list">
     <a class="row" href="tel:+966509876749">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
-      <span><div class="lbl">Call</div><div class="val">+966 50 987 6749</div></span><span class="chev">›</span>
+      <span><div class="lbl" data-i18n="call">Call</div><div class="val"><span class="ltr">+966 50 987 6749</span></div></span><span class="chev">›</span>
     </a>
     <a class="row" href="https://wa.me/966509876749">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
-      <span><div class="lbl">WhatsApp</div><div class="val">Send a message</div></span><span class="chev">›</span>
+      <span><div class="lbl" data-i18n="wa">WhatsApp</div><div class="val" data-i18n="waval">Send a message</div></span><span class="chev">›</span>
     </a>
     <a class="row" href="mailto:faisalmoin95@gmail.com">
       <span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
-      <span><div class="lbl">Email</div><div class="val">faisalmoin95@gmail.com</div></span><span class="chev">›</span>
+      <span><div class="lbl" data-i18n="email">Email</div><div class="val"><span class="ltr">faisalmoin95@gmail.com</span></div></span><span class="chev">›</span>
     </a>
     <a class="row" href="https://www.linkedin.com/in/mdfaisalmbhuyan/">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>
-      <span><div class="lbl">LinkedIn</div><div class="val">Connect professionally</div></span><span class="chev">›</span>
+      <span><div class="lbl" data-i18n="li">LinkedIn</div><div class="val" data-i18n="lival">Connect professionally</div></span><span class="chev">›</span>
     </a>
   </nav>
-  <footer>Scan · Tap · Save</footer>
+  <footer data-i18n="foot">Scan · Tap · Save</footer>
 </main>
+<script>
+(function(){
+  var T={
+    ar:{
+      name:"محمد فيصل معين بويان",
+      role:"محاسب أول وموارد بشرية",
+      loc:"الرياض، المملكة العربية السعودية",
+      bio:"أجمع بين المحاسبة والموارد البشرية، من المحاسبة الكاملة ورواتب حماية الأجور إلى الالتزام بمتطلبات هيئة الزكاة والضريبة والجمارك وتطبيق أنظمة ERP. تربيت في الرياض، وعندي أكثر من ٦ سنوات خبرة بدون ولا غرامة.",
+      save:"احفظ رقمي",
+      call:"اتصال",
+      wa:"واتساب",
+      waval:"راسلني",
+      email:"البريد الإلكتروني",
+      li:"لينكدإن",
+      lival:"خلّنا نتواصل",
+      foot:"امسح · اضغط · احفظ"
+    }
+  };
+  var nodes=document.querySelectorAll("[data-i18n]"), en={};
+  nodes.forEach(function(n){en[n.getAttribute("data-i18n")]=n.textContent;});
+  var img=document.querySelector("[data-i18n-alt]"), enAlt=img.alt;
+  var btns=document.querySelectorAll(".lang button");
+  function apply(l){
+    var d=l==="ar"?T.ar:en;
+    document.documentElement.lang=l;
+    document.documentElement.dir=l==="ar"?"rtl":"ltr";
+    nodes.forEach(function(n){var k=n.getAttribute("data-i18n");if(d[k])n.textContent=d[k];});
+    img.alt=l==="ar"?T.ar.name:enAlt;
+    btns.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===l?"true":"false");});
+    try{localStorage.setItem("lang",l);}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-lang"));});});
+  var l=null;
+  try{var q=new URLSearchParams(location.search).get("lang");if(q==="ar"||q==="en")l=q;}catch(e){}
+  if(!l){try{l=localStorage.getItem("lang");}catch(e){}}
+  if(!l){l=((navigator.language||"")+"").toLowerCase().indexOf("ar")===0?"ar":"en";}
+  if(l==="ar")apply("ar");
+})();
+</script>
 </body>
 </html>
